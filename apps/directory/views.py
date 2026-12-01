@@ -579,8 +579,9 @@ class DirectorioPublicListView(ListView):
     """
     Listado público de matriculados habilitado para cualquier visitante (RF-07, RF-08, RF-09).
     Permite buscar por nombre, apellido o matrícula y filtrar por especialidad.
-    Refleja fidedignamente el padrón con todos los estados de matrícula (activa, suspendida, baja)
+    Refleja fidedignamente el padrón con todos los estados definidos de matrícula (activa, suspendida, baja)
     y distingue visualmente a los habilitados al día para garantizar la fe pública registral.
+    Excluye registros sin estado definido (registros sin historial de estados).
     """
     model = Matriculado
     template_name = "directory/directorio_public_list.html"
@@ -592,7 +593,9 @@ class DirectorioPublicListView(ListView):
         from django.db.models.functions import Cast
 
         qs = (
-            Matriculado.objects.select_related("usuario")
+            Matriculado.objects.filter(estados__isnull=False)
+            .distinct()
+            .select_related("usuario")
             .prefetch_related("especialidades", "titulos__emitido_por", "estados")
             .annotate(
                 # Si el número de matrícula es puramente numérico lo ordena como entero, si no mantiene 0
@@ -640,7 +643,9 @@ class DirectorioPublicDetailView(DetailView):
 
     def get_queryset(self):
         return (
-            Matriculado.objects.select_related("usuario")
+            Matriculado.objects.filter(estados__isnull=False)
+            .distinct()
+            .select_related("usuario")
             .prefetch_related("especialidades", "titulos__emitido_por", "estados")
         )
 
