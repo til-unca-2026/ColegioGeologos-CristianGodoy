@@ -218,6 +218,21 @@ class DirectoryPublicViewsTests(TestCase):
             fecha_desde=date(2023, 1, 1),
         )
 
+        # Usuario 4: Sin estado definido (en el limbo) - NO debe figurar en el directorio público
+        self.user_sin_estado = User.objects.create_user(
+            username="geologo_sin_estado",
+            first_name="Esteban",
+            last_name="Limbo",
+            email="esteban@ejemplo.com",
+        )
+        self.mat_sin_estado = Matriculado.objects.create(
+            usuario=self.user_sin_estado,
+            numero_matricula="MP-999",
+            libro="1",
+            folio="99",
+            fecha_matriculacion=date(2024, 1, 1),
+        )
+
     def test_directorio_publico_listado_y_busqueda(self):
         url = reverse("directory:public_list")
         response = self.client.get(url)
@@ -235,11 +250,25 @@ class DirectoryPublicViewsTests(TestCase):
         self.assertContains(res_busqueda, "Carlos García")
         self.assertNotContains(res_busqueda, "Lucía Fernández")
 
+        # Exclusión de registros sin estado definido
+        self.assertNotContains(response, "Esteban Limbo")
+        self.assertNotContains(response, "MP-999")
+        # Tampoco debe aparecer al buscarlo explícitamente
+        res_busqueda_limbo = self.client.get(url, {"q": "Esteban"})
+        self.assertEqual(res_busqueda_limbo.status_code, 200)
+        self.assertNotContains(res_busqueda_limbo, "Esteban Limbo")
+
         # Filtro por especialidad
         res_esp = self.client.get(url, {"especialidad": self.esp_geo.id})
         self.assertEqual(res_esp.status_code, 200)
         self.assertContains(res_esp, "Lucía Fernández")
         self.assertNotContains(res_esp, "Carlos García")
+
+    def test_directorio_publico_detalle_sin_estado_retorna_404(self):
+        # El detalle de un profesional sin estado definido debe retornar 404
+        url_limbo = reverse("directory:public_detail", kwargs={"pk": self.mat_sin_estado.pk})
+        res_limbo = self.client.get(url_limbo)
+        self.assertEqual(res_limbo.status_code, 404)
 
     def test_directorio_publico_privacidad_ley_25326(self):
         # Detalle de Carlos: debe mostrar teléfono pero NO email
