@@ -168,6 +168,7 @@ La documentación completa de análisis, diseño y planificación se encuentra e
 - [11 - Modelo de datos](docs/11%20-%20Modelo%20de%20datos.md)
 - [12 - Mockups](docs/12%20-%20Mockups.md)
 - [13 - Entregables](docs/13%20-%20Entregables.md)
+- [14 - Manual de usuario](docs/14%20-%20Manual%20de%20usuario.md)
 
 ## Autor
 
