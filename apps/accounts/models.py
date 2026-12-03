@@ -267,6 +267,25 @@ class User(AbstractUser):
         self.normalizar_datos()
         super().save(*args, **kwargs)
 
+    @property
+    def rol_display(self):
+        """
+        Retorna el rol principal legible del usuario de forma dinámica
+        respetando la jerarquía institucional:
+        Superusuario / Administradores > Colaboradores > Matriculados (o matrícula asociada) > Usuario.
+        """
+        if self.is_superuser:
+            return "Administrador"
+
+        group_names = {g.name.lower() for g in self.groups.all()}
+        if "administradores" in group_names:
+            return "Administrador"
+        if "colaboradores" in group_names:
+            return "Colaborador"
+        if "matriculados" in group_names or hasattr(self, "matricula"):
+            return "Matriculado"
+        return "Usuario"
+
 
 class MembresiaComision(models.Model):
     class Comision(models.TextChoices):
