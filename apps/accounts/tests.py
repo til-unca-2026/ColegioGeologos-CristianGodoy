@@ -578,5 +578,109 @@ class AuthenticationEdgeCasesTests(TestCase):
         self.assertRedirects(response, reverse("home"))
 
 
+class DynamicRoleDisplayAndDashboardNavTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth.models import Group
+
+        self.user_model = get_user_model()
+        self.group_admin, _ = Group.objects.get_or_create(name="Administradores")
+        self.group_colab, _ = Group.objects.get_or_create(name="Colaboradores")
+        self.group_mat, _ = Group.objects.get_or_create(name="Matriculados")
+
+        self.user_mat = self.user_model.objects.create_user(
+            username="rol_matriculado",
+            password="PasswordSegura123!",
+            must_change_password=False,
+        )
+        self.user_mat.groups.add(self.group_mat)
+
+        self.user_colab = self.user_model.objects.create_user(
+            username="rol_colaborador",
+            password="PasswordSegura123!",
+            must_change_password=False,
+        )
+        self.user_colab.groups.add(self.group_colab)
+
+        self.user_admin = self.user_model.objects.create_user(
+            username="rol_administrador",
+            password="PasswordSegura123!",
+            must_change_password=False,
+        )
+        self.user_admin.groups.add(self.group_admin)
+
+        self.user_super = self.user_model.objects.create_superuser(
+            username="rol_super",
+            email="super@example.com",
+            password="PasswordSegura123!",
+        )
+        self.user_super.must_change_password = False
+        self.user_super.save()
+
+        self.user_sin_grupo = self.user_model.objects.create_user(
+            username="rol_usuario",
+            password="PasswordSegura123!",
+            must_change_password=False,
+        )
+
+    def test_rol_display_dinamico_en_avatar_menu(self):
+        casos = [
+            (self.user_mat, "Matriculado"),
+            (self.user_colab, "Colaborador"),
+            (self.user_admin, "Administrador"),
+            (self.user_super, "Administrador"),
+            (self.user_sin_grupo, "Usuario"),
+        ]
+        for usuario, rol_esperado in casos:
+            with self.subTest(username=usuario.username):
+                self.assertEqual(usuario.rol_display, rol_esperado)
+                self.client.force_login(usuario)
+                response = self.client.get(reverse("accounts:dashboard"))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(
+                    response,
+                    f'<p class="text-[11px] text-tertiary-light mt-0.5">\n                                        {rol_esperado}\n                                    </p>',
+                )
+
+    def test_rol_display_prioridad_multiples_grupos(self):
+        self.user_colab.groups.add(self.group_mat)
+        self.assertEqual(self.user_colab.rol_display, "Colaborador")
+
+        self.user_admin.groups.add(self.group_mat, self.group_colab)
+        self.assertEqual(self.user_admin.rol_display, "Administrador")
+
+    def test_dashboard_navbar_colaborador_muestra_contenidos_y_no_admin(self):
+        self.client.force_login(self.user_colab)
+        response = self.client.get(reverse("accounts:dashboard"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'data-tab-btn="perfil"')
+        self.assertContains(response, 'data-tab-btn="contenidos"')
+        self.assertNotContains(response, 'data-tab-btn="matricula"')
+        self.assertNotContains(response, 'data-tab-btn="admin_usuarios"')
+        self.assertNotContains(response, 'data-tab-btn="admin_comision"')
+        self.assertNotContains(response, 'data-tab-btn="admin_matriculados"')
+        self.assertNotContains(response, 'data-tab-btn="admin_documentos"')
+
+    def test_dashboard_navbar_colaborador_matriculado_muestra_tres_pestanas(self):
+        from apps.directory.models import Matriculado
+
+        Matriculado.objects.create(
+            usuario=self.user_colab,
+            numero_matricula="9999",
+        )
+        self.user_colab.groups.add(self.group_mat)
+
+        self.client.force_login(self.user_colab)
+        response = self.client.get(reverse("accounts:dashboard"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.user_colab.rol_display, "Colaborador")
+        self.assertContains(response, 'data-tab-btn="perfil"')
+        self.assertContains(response, 'data-tab-btn="matricula"')
+        self.assertContains(response, 'data-tab-btn="contenidos"')
+        self.assertNotContains(response, 'data-tab-btn="admin_usuarios"')
+        self.assertNotContains(response, 'data-tab-btn="admin_comision"')
+        self.assertNotContains(response, 'data-tab-btn="admin_matriculados"')
+        self.assertNotContains(response, 'data-tab-btn="admin_documentos"')
+
+
 
 

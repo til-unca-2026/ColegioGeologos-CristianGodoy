@@ -308,7 +308,7 @@
                                     <p class="text-xs text-primary-300 font-medium">Conectado como</p>
                                     <p class="text-sm font-semibold text-white truncate">{{ user.get_full_name|default:user.username }}</p>
                                     <p class="text-[11px] text-tertiary-light mt-0.5">
-                                        {% if user.is_superuser %}Administrador{% elif user.is_staff %}Colaborador{% else %}Matriculado{% endif %}
+                                        {{ user.rol_display }}
                                     </p>
                                 </div>
                                 <a href="{% url 'accounts:dashboard' %}"
@@ -370,13 +370,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-sm">
                 <div class="space-y-3">
-                    <a href="{% url 'home' %}" class="flex items-center space-x-2">
-                        <span
-                            class="flex h-10 w-10 shrink-0 items-center justify-center transition group-hover:scale-105">
-                            <img src="{% static 'img/logo-colegio.png' %}" alt="Logo"
-                                class="h-full w-full object-contain" aria-hidden="true">
-                        </span>
-                        <span class="font-bold text-white text-base">Colegio de Geólogos de Catamarca</span>
+                    <a href="{% url 'home' %}" class="inline-flex items-center group" title="Colegio de Geólogos de Catamarca">
+                        <img src="{% static 'img/logo-colegio.png' %}" alt="Colegio de Geólogos de Catamarca"
+                            class="h-12 w-auto max-w-[200px] object-contain transition duration-200 group-hover:scale-105">
                     </a>
                     <p class="text-xs text-slate-400 leading-relaxed">
                         Entidad pública no estatal creada por ley para la regulación, defensa y fomento del ejercicio
