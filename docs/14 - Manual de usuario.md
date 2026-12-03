@@ -100,14 +100,8 @@ La **Página de Inicio** presenta una síntesis dinámica del sitio:
 - Accesos directos por especialidad hacia el Directorio de Profesionales.
 - Últimas noticias publicadas, próximas capacitaciones y documentos oficiales recientes.
 
-> **[📸 CAPTURA 01 — Página de Inicio (Vista Desktop)]**
-> - **URL:** `/` (sin iniciar sesión).
-> - **Qué debe verse:** Encabezado con logo y menú principal, portada institucional, bloques de últimas noticias/capacitaciones/documentos y acceso al botón de inicio de sesión.
-> - **Sugerencia de encuadre:** Captura de pantalla completa (1920×1080 o scroll completo) para mostrar la identidad visual del producto final.
-
-> **[📸 CAPTURA 02 — Diseño Responsivo (Vista Móvil)]**
-> - **URL:** `/` (en resolución móvil, ej. 390×844 desde DevTools o celular).
-> - **Qué debe verse:** Menú hamburguesa desplegado y tarjetas adaptadas a una sola columna.
+> **[📸 CAPTURA — Página de Inicio (Vista Desktop)]**
+<img width="1362" height="770" alt="CAPTURA 01" src="https://github.com/user-attachments/assets/56a117f4-c4b0-47a5-9bc2-4bd869cc4a7b" />
 
 ---
 
@@ -121,9 +115,12 @@ La **Página de Inicio** presenta una síntesis dinámica del sitio:
   - Filtrar por **Vigencia** (*Vigentes*, *No vigentes* o *Todos*).
   - Visualizar/descargar archivos en formato **PDF** o **Word (`.docx` / `.doc`)**.
 
-> **[📸 CAPTURA 03 — Autoridades Vigentes y Repositorio de Documentos]**
-> - **URL:** `/accounts/autoridades/` y `/documents/`.
-> - **Qué debe verse:** Tarjetas de Comisión Directiva / Revisora de Cuentas (Captura 03a) y listado de documentos con barra de filtros por categoría y vigencia (Captura 03b).
+> **[📸 CAPTURA — Autoridades Vigentes]**
+<img width="1362" height="770" alt="CAPTURA 03a" src="https://github.com/user-attachments/assets/02053b79-31c7-4b29-a459-b25eb55a379d" />
+
+
+> **[📸 CAPTURA — Repositorio de Documentos]**
+<img width="1362" height="770" alt="CAPTURA 03b" src="https://github.com/user-attachments/assets/c558f4e6-27cf-45c9-9af7-3c8ef9f86542" />
 
 ---
 
@@ -147,13 +144,12 @@ La **Página de Inicio** presenta una síntesis dinámica del sitio:
    - Domicilio profesional (si fue registrado).
    - **Correo electrónico y teléfono:** *únicamente si el profesional autorizó expresamente su publicación* (Ley 25.326).
 
-> **[📸 CAPTURA 04 — Directorio Público de Profesionales]**
-> - **URL:** `/directory/`.
-> - **Qué debe verse:** Barra de búsqueda, filtro por especialidad, tarjetas de matriculados mostrando claramente los distintivos de estado (*Activa* / *Suspendida* / *Baja*).
+> **[📸 CAPTURA — Directorio Público de Profesionales]**
+<img width="1362" height="770" alt="CAPTURA 04" src="https://github.com/user-attachments/assets/94e6ec5e-a0d5-444b-9323-8f5c387c4f66" />
 
-> **[📸 CAPTURA 05 — Perfil Público de un Matriculado]**
-> - **URL:** `/directory/profesional/<id>/`.
-> - **Qué debe verse:** Datos profesionales, títulos, especialidades, estado registral y cómo se respetan los datos de contacto según autorización del profesional.
+
+> **[📸 CAPTURA — Perfil Público de un Matriculado]**
+<img width="1362" height="770" alt="CAPTURA 05" src="https://github.com/user-attachments/assets/48381b73-05ea-4066-b4f8-011e6318d6a1" />
 
 ---
 
@@ -167,9 +163,8 @@ El sistema organiza las publicaciones automáticamente según su tipo en seccion
 - **Profesionales → Beneficios:** convenios, descuentos y acuerdos vigentes para matriculados, con buscador.
 - **Profesionales → Bolsa de Trabajo:** convocatorias y búsquedas laborales del sector geológico, con buscador.
 
-> **[📸 CAPTURA 06 — Noticias, Capacitaciones y Detalle de Publicación]**
-> - **URL:** `/content/`, `/content/capacitaciones/` y `/content/detalle/<slug>/`.
-> - **Qué debe verse:** Listado con filtros, tarjeta de capacitación con modalidad/enlace de inscripción y vista de detalle con galería.
+> **[📸 CAPTURA — Noticias, Capacitaciones y Detalle de Publicación]**
+<img width="1362" height="770" alt="CAPTURA 06" src="https://github.com/user-attachments/assets/b3c2b7fe-7a94-48de-8297-995aa51ac9e4" />
 
 ---
 
@@ -185,9 +180,8 @@ El sistema organiza las publicaciones automáticamente según su tipo en seccion
 
 > **Regla de seguridad por estado de matrícula:** si un matriculado tiene su matrícula en estado **Baja** o con una **Suspensión vigente**, el sistema impide el inicio de sesión y muestra el motivo exacto (y la fecha de finalización, si la suspensión es temporal). Al concluir una suspensión temporal, el acceso se restablece automáticamente.
 
-> **[📸 CAPTURA 07 — Pantalla de Inicio de Sesión]**
-> - **URL:** `/accounts/login/`.
-> - **Qué debe verse:** Formulario de usuario y contraseña, enlace de recuperación de contraseña y diseño institucional.
+> **[📸 CAPTURA — Pantalla de Inicio de Sesión]**
+<img width="1362" height="770" alt="CAPTURA 07" src="https://github.com/user-attachments/assets/7740e6b2-0589-4bc6-acfa-219e2cdb3a70" />
 
 ### 3.2. Cambio obligatorio de contraseña en el primer ingreso
 
@@ -198,9 +192,8 @@ Por seguridad, toda cuenta nueva creada por un Administrador nace con la marca d
 3. Ingresá tu **contraseña actual** (inicial) y tu **nueva contraseña** (dos veces).
 4. Al confirmar, quedarás habilitado para operar normalmente en el sistema.
 
-> **[📸 CAPTURA 08 — Cambio Obligatorio de Contraseña]**
-> - **URL:** `/accounts/password/change/`.
-> - **Qué debe verse:** Formulario de contraseña actual, nueva contraseña y confirmación.
+> **[📸 CAPTURA — Cambio Obligatorio de Contraseña]**
+<img width="1362" height="770" alt="CAPTURA 08" src="https://github.com/user-attachments/assets/1804f48f-2de7-40c6-8f92-e1480b50a3e5" />
 
 ### 3.3. Recuperar contraseña olvidada
 
@@ -241,9 +234,8 @@ Esta pestaña se divide en información de **solo lectura** (resguardada por la 
 
 Al finalizar los cambios, hacé clic en **Guardar cambios**. El sistema confirmará la actualización con un mensaje de éxito.
 
-> **[📸 CAPTURA 09 — Panel del Matriculado: Pestaña «Mis datos»]**
-> - **URL:** `/accounts/dashboard/?tab=perfil` (sesión de Matriculado).
-> - **Qué debe verse:** Barra de pestañas mostrando únicamente *Mis datos* y *Mi matrícula*, bloque de identidad de solo lectura, botón *Modificar contraseña*, casillas de visibilidad pública y formulario de contacto/domicilio.
+> **[📸 CAPTURA — Panel del Matriculado: Pestaña «Mis datos»]**
+<img width="1362" height="770" alt="CAPTURA 09" src="https://github.com/user-attachments/assets/9032416c-67cf-4714-9315-fe035813899f" />
 
 ### 4.2. Pestaña «Mi matrícula»
 
@@ -253,12 +245,8 @@ Permite consultar en cualquier momento tu situación registral oficial:
 - Especialidades asociadas y condición de jubilado.
 - **Títulos universitarios** registrados (denominación, nivel, universidad emisora y fechas).
 
-> **[📸 CAPTURA 10 — Panel del Matriculado: Pestaña «Mi matrícula»]**
-> - **URL:** `/accounts/dashboard/?tab=matricula` (sesión de Matriculado).
-> - **Qué debe verse:** Estado vigente de la matrícula, datos de libro/folio, especialidades y listado de títulos registrados.
-
-> **[🎥 VIDEO TUTORIAL OPCIONAL 01 — Recorrido del Matriculado (1–2 min)]**
-> *Sugerencia de guion:* Iniciar sesión → cambiar contraseña inicial → actualizar teléfono y activar "Publicar email" → verificar el cambio en el Directorio Público → consultar pestaña *Mi matrícula*.
+> **[📸 CAPTURA — Panel del Matriculado: Pestaña «Mi matrícula»]**
+<img width="1362" height="770" alt="CAPTURA 10" src="https://github.com/user-attachments/assets/bce0e18b-dc1b-4c2a-a7eb-701b3239a922" />
 
 ---
 
@@ -277,9 +265,8 @@ En la pestaña **Contenidos** podés:
 - Ver el estado actual de cada publicación (*Borrador*, *Programado*, *Publicado* o *Archivado*) y su nivel de visibilidad.
 - Ejecutar acciones rápidas por fila: **Editar**, **Pausar / Publicar** con un clic (alterna entre *Borrador* y *Publicado* inmediato) o **Eliminar**.
 
-> **[📸 CAPTURA 11 — Panel del Colaborador: Gestión de Contenidos]**
-> - **URL:** `/accounts/dashboard/?tab=contenidos` (sesión de Colaborador).
-> - **Qué debe verse:** Barra de pestañas acotada al rol Colaborador, buscador/filtro por tipo, botón *Nuevo contenido* y tabla con estados y botones de acción.
+> **[📸 CAPTURA — Panel del Colaborador: Gestión de Contenidos]**
+<img width="1362" height="770" alt="CAPTURA 11" src="https://github.com/user-attachments/assets/74416834-e5e1-43f6-8ff8-5d5f983fed76" />
 
 ### 5.2. Crear o editar una publicación
 
@@ -312,12 +299,8 @@ Hacé clic en **Nuevo contenido** y completá los siguientes bloques:
    - **Programada:** ingresando una fecha y hora futura, el contenido queda en estado *Programado* y se vuelve visible automáticamente al llegar esa fecha.
    - **Borrador:** dejando vacía la fecha de publicación, el contenido se guarda sin mostrarse al público.
 
-> **[📸 CAPTURA 12 — Formulario de Creación/Edición de Contenido]**
-> - **URL:** `/content/create/` (con tipo *Capacitación* o *Evento* seleccionado para mostrar los campos condicionales).
-> - **Qué debe verse:** Selector de tipo y visibilidad, editor de cuerpo, bloque de detalles de evento, carga de portada/galería y opciones de publicación.
-
-> **[🎥 VIDEO TUTORIAL OPCIONAL 02 — Publicación de Contenidos y Capacitaciones (2 min)]**
-> *Sugerencia de guion:* Crear una capacitación con portada, fecha, modalidad y enlace de inscripción → publicar de inmediato → verificar cómo aparece en la sección **Capacitaciones** y pausar/reactivar desde el panel.
+> **[📸 CAPTURA — Formulario de Creación/Edición de Contenido]**
+<img width="1362" height="770" alt="CAPTURA 12" src="https://github.com/user-attachments/assets/ed15bb01-702a-4d6d-945f-4f4075bb93f8" />
 
 ---
 
@@ -328,9 +311,8 @@ Hacé clic en **Nuevo contenido** y completá los siguientes bloques:
 
 El Administrador dispone de las **9 pestañas completas** en **Mi Panel**: *Mis datos*, *Mi matrícula* (si corresponde), *Contenidos*, *Usuarios*, *Comisiones*, *Matriculados*, *Especialidades*, *Universidades* y *Documentos*.
 
-> **[📸 CAPTURA 13 — Panel del Administrador: Vista General de Pestañas]**
-> - **URL:** `/accounts/dashboard/?tab=admin_usuarios` (sesión de Administrador).
-> - **Qué debe verse:** Barra superior del panel mostrando todas las pestañas administrativas disponibles.
+> **[📸 CAPTURA — Panel del Administrador: Vista General de Pestañas]**
+<img width="1362" height="770" alt="CAPTURA 13" src="https://github.com/user-attachments/assets/73c0b135-d8cf-404d-9bb2-86292f63711b" />
 
 ---
 
@@ -346,9 +328,8 @@ Permite administrar las cuentas de acceso al sistema:
 - **Editar usuario:**
   - Permite corregir datos legales, cambiar el grupo/rol, **activar o desactivar** la cuenta, forzar cambio de contraseña o asignar manualmente una **nueva contraseña** en caso de requerirlo.
 
-> **[📸 CAPTURA 14 — Alta / Edición de Usuario]**
-> - **URL:** `/accounts/dashboard/users/create/`.
-> - **Qué debe verse:** Bloques ordenados del formulario (credenciales, identidad, rol/grupo especial y domicilio).
+> **[📸 CAPTURA — Alta / Edición de Usuario]**
+<img width="1362" height="770" alt="CAPTURA 14" src="https://github.com/user-attachments/assets/432789e9-2190-4ea5-b011-8d8eafe54d1e" />
 
 ---
 
@@ -378,9 +359,8 @@ Desde el listado de matriculados, abrí la ficha de cualquier profesional para g
 4. **Antecedentes disciplinarios:**
    - Permite registrar y editar expedientes disciplinarios con número de expediente único, fecha de firmeza, descripción y tipo de sanción (*Apercibimiento*, *Amonestación*, *Multa* con monto obligatorio, *Suspensión* con fechas de inicio/fin, o *Cancelación*).
 
-> **[📸 CAPTURA 15 — Ficha Completa del Matriculado]**
-> - **URL:** `/directory/matriculados/<id>/`.
-> - **Qué debe verse:** Resumen del matriculado, sección de Títulos universitarios, tabla de Historial de estados de matrícula y bloque de Antecedentes disciplinarios.
+> **[📸 CAPTURA — Ficha Completa del Matriculado]**
+<img width="1362" height="770" alt="CAPTURA 15" src="https://github.com/user-attachments/assets/c9521941-ed7d-42aa-92dd-583042adf13e" />
 
 ---
 
@@ -401,9 +381,8 @@ Permite administrar los mandatos de las autoridades del Colegio, con impacto dir
 2. Hacé clic en **Asignar cargo**, elegí el usuario activo, la comisión, el cargo correspondiente (el sistema valida que el cargo pertenezca a la comisión elegida) y las fechas de asunción y finalización de mandato.
 3. Podés **Editar** un mandato o utilizar la acción directa **Finalizar mandato**, que establece la fecha del día actual como cierre del cargo.
 
-> **[📸 CAPTURA 16 — Gestión de Comisiones y Autoridades]**
-> - **URL:** `/accounts/dashboard/?tab=admin_comision`.
-> - **Qué debe verse:** Listado de autoridades con filtros de comisión/estado y botones de *Asignar cargo*, *Editar* y *Finalizar*.
+> **[📸 CAPTURA — Gestión de Comisiones y Autoridades]**
+<img width="1362" height="770" alt="CAPTURA 16" src="https://github.com/user-attachments/assets/c9db217c-7e31-4d30-ac22-40eaefd5ab38" />
 
 ---
 
@@ -422,16 +401,16 @@ Permite subir y administrar el repositorio normativo e institucional:
    - **Vigente:** tildado si el documento está en vigor.
 3. Desde la tabla del panel podés **Editar**, **Eliminar** o alternar rápidamente el estado **Vigente / No vigente** con un clic (conservando el archivo histórico sin borrarlo).
 
-> **[📸 CAPTURA 17 — Gestión de Documentos Oficiales]**
-> - **URL:** `/accounts/dashboard/?tab=admin_documentos` y `/documents/create/`.
-> - **Qué debe verse:** Tabla de documentos con filtros y estado de vigencia (Captura 17a) y formulario de carga con selector de categoría/visibilidad (Captura 17b).
+> **[📸 CAPTURA — Gestión de Documentos Oficiales]**
+<img width="1362" height="770" alt="CAPTURA 17a" src="https://github.com/user-attachments/assets/bca7b1fe-7c31-4b60-8417-4d98776b3cb6" />
+
+
+> **[📸 CAPTURA — Agregar Nuevo Documento Oficial]**
+<img width="1362" height="770" alt="CAPTURA 17b" src="https://github.com/user-attachments/assets/2292f972-84df-4e92-a27b-32dbf71cab5f" />
 
 ### 6.6. Gestión de Contenidos
 
 El Administrador cuenta exactamente con las mismas capacidades descritas en la [Sección 5 — Guía del Colaborador](#5-guía-del-colaborador) para crear, editar, programar, pausar y eliminar publicaciones.
-
-> **[🎥 VIDEO TUTORIAL OPCIONAL 03 — Administración Integral del Colegio (3 min)]**
-> *Sugerencia de guion:* Crear un usuario → registrarlo como matriculado con título → renovar/modificar su estado de matrícula → subir un documento de categoría *Arancel* y verificar que aparezca en *Servicios Profesionales*.
 
 ---
 
@@ -448,37 +427,3 @@ El Administrador cuenta exactamente con las mismas capacidades descritas en la [
 | **Un matriculado recién creado no aparece en el Directorio Público.** | El directorio solo muestra matriculados con al menos un estado registral definido. | Abrí su ficha en **Mi Panel → Matriculados** y verificá que tenga un registro en *Historial de estados de matrícula*. |
 
 ---
-
-## Anexo: Checklist de Capturas de Pantalla y Plan de Videos
-
-Usá esta lista de verificación para completar el material visual antes de exportar el documento final (PDF / Word / presentación).
-
-### Capturas de pantalla recomendadas
-
-| ID | Sección | Pantalla / URL | Rol de sesión | Estado |
-| :---: | --- | --- | --- | :---: |
-| **CAP-01** | 2.1 | Página de Inicio — Vista Desktop (`/`) | Público | [ ] |
-| **CAP-02** | 2.1 | Página de Inicio — Vista Móvil (`/`) | Público | [ ] |
-| **CAP-03** | 2.2 | Autoridades (`/accounts/autoridades/`) y Documentos (`/documents/`) | Público | [ ] |
-| **CAP-04** | 2.3 | Directorio Público de Profesionales (`/directory/`) | Público | [ ] |
-| **CAP-05** | 2.3 | Perfil Público de un Matriculado (`/directory/profesional/<id>/`) | Público | [ ] |
-| **CAP-06** | 2.4 | Noticias (`/content/`), Capacitaciones (`/content/capacitaciones/`) y Detalle | Público | [ ] |
-| **CAP-07** | 3.1 | Inicio de Sesión (`/accounts/login/`) | Público | [ ] |
-| **CAP-08** | 3.2 | Cambio Obligatorio de Contraseña (`/accounts/password/change/`) | Cualquier rol (1er ingreso) | [ ] |
-| **CAP-09** | 4.1 | Mi Panel — Pestaña *Mis datos* (`/accounts/dashboard/?tab=perfil`) | Matriculado | [ ] |
-| **CAP-10** | 4.2 | Mi Panel — Pestaña *Mi matrícula* (`/accounts/dashboard/?tab=matricula`) | Matriculado | [ ] |
-| **CAP-11** | 5.1 | Mi Panel — Pestaña *Contenidos* (`/accounts/dashboard/?tab=contenidos`) | Colaborador | [ ] |
-| **CAP-12** | 5.2 | Formulario de Contenido con bloque de Evento/Capacitación (`/content/create/`) | Colaborador | [ ] |
-| **CAP-13** | 6 | Mi Panel — Vista general de las 9 pestañas (`/accounts/dashboard/`) | Administrador | [ ] |
-| **CAP-14** | 6.1 | Alta/Edición de Usuario (`/accounts/dashboard/users/create/`) | Administrador | [ ] |
-| **CAP-15** | 6.2 | Ficha Completa del Matriculado (`/directory/matriculados/<id>/`) | Administrador | [ ] |
-| **CAP-16** | 6.4 | Gestión de Comisiones y Autoridades (`/accounts/dashboard/?tab=admin_comision`) | Administrador | [ ] |
-| **CAP-17** | 6.5 | Gestión y Carga de Documentos (`/accounts/dashboard/?tab=admin_documentos`) | Administrador | [ ] |
-
-### Plan opcional de micro-videos tutoriales
-
-Si decidís sumar videos, lo más efectivo (y estándar en entregas modernas) es grabar **3 micro-videos cortos** (1 a 3 minutos cada uno, en 1080p sin audio innecesario o con voz clara, usando OBS Studio o Loom) y enlazarlos con un código QR o link en la sección de cada rol:
-
-1. **Video 1 — Portal Público y Matriculado (1–2 min):** navegación general, búsqueda en el directorio, primer ingreso, cambio de contraseña y configuración de visibilidad en *Mis datos*.
-2. **Video 2 — Colaborador (2 min):** creación y publicación de una capacitación con imagen y enlace de inscripción, y uso de estados *Borrador / Programado / Publicado*.
-3. **Video 3 — Administrador (3 min):** flujo completo de alta de usuario → alta de matrícula con título → cambio de estado registral → carga de documento oficial.
